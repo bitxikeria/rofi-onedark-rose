@@ -1,0 +1,105 @@
+/*
+ * rofi-onedark-rose
+ *
+ * OneDark background and text, rose highlight, blue input bar.
+ *
+ * https://github.com/bitxikeria/rofi-onedark-rose
+ */
+
+configuration {
+  font: "Roboto 11";
+}
+
+* {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  spacing: 0;
+
+  bg: #282C34;
+  fg: #ABB2BF;
+
+  background-color: @bg;
+  text-color: @fg;
+
+  rose: #f4b8e4;
+  rose-dimmed: #f4b8e415;
+
+  blue: #61AFEF;
+  blue-dimmed: #61AFEF15;
+
+  sky: #99d1db50;
+
+  primary: @rose;
+  primary-dimmed: @rose-dimmed;
+
+  secondary: @blue;
+  secondary-dimmed: @blue-dimmed;
+}
+
+window {
+  border: 2px;
+  border-color: @secondary-dimmed;
+  border-radius: 6px;
+  padding: 6px;
+  transparency: "real";
+  width: 40%;
+}
+
+mainbox {
+  children: [inputbar, message, listview, mode-switcher];
+}
+
+message {
+  margin: 0 0 6px 0;
+}
+
+textbox {
+  padding: 5px;
+}
+
+inputbar {
+  border-radius: 6px;
+  margin: 0 0 6px 0;
+  children: [entry];
+}
+
+entry {
+  background-color: @secondary-dimmed;
+  padding: 5px;
+  text-color: @secondary;
+  hide-cursor-on-empty: true;
+}
+
+button {
+  text-color: @sky;
+}
+
+button selected {
+  border: 1px;
+  border-radius: 6px;
+  border-color: @sky;
+}
+
+listview {
+  lines: 10;
+}
+
+element {
+  children: [element-icon, element-text];
+}
+
+element selected {
+  border-radius: 6px;
+}
+
+element-icon,
+element-text {
+  padding: 5px;
+}
+
+element-icon selected,
+element-text selected {
+  background-color: @primary-dimmed;
+  text-color: @primary;
+}
